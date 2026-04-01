@@ -1,26 +1,91 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-neonGreen: #00ff88;
+  --color-neonRed: #ff0040;
+  --color-darkBg: #0a0a0a;
+  --color-darkSurface: #1a1a2e;
+  
+  --shadow-neon-green: 0 0 10px rgba(0, 255, 136, 0.4);
+  --shadow-neon-red: 0 0 10px rgba(255, 0, 64, 0.4);
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  
+  --animate-pulse-fast: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  body {
+    @apply bg-white text-gray-900 transition-colors duration-300 min-h-screen;
+  }
+  
+  .dark body {
+    @apply bg-darkBg text-white;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+    background-attachment: fixed;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #22d3ee #1e2937;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0f172a;
+    border-radius: 20px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #22d3ee;
+    border-radius: 20px;
+    border: 2px solid #0f172a;
+    transition: all 0.2s ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #67e8f9;
+    box-shadow: 0 0 15px #22d3ee;
+  }
+
+  .light ::-webkit-scrollbar-track,
+  html:not(.dark) ::-webkit-scrollbar-track {
+    background: #f1f5f9;
+  }
+
+  .light ::-webkit-scrollbar-thumb,
+  html:not(.dark) ::-webkit-scrollbar-thumb {
+    background: #22d3ee;
+    border: 2px solid #f1f5f9;
+  }
+
+  .light ::-webkit-scrollbar-thumb:hover,
+  html:not(.dark) ::-webkit-scrollbar-thumb:hover {
+    background: #06b6d4;
+    box-shadow: 0 0 12px #22d3ee;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/60 backdrop-blur-md border border-gray-200 shadow-glass rounded-xl;
+  }
+  
+  .dark .glass-panel {
+    @apply bg-black/30 border-white/10;
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-linear-to-r from-neonGreen to-blue-500;
+  }
+
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #22d3ee #1e2937;
+  }
 }
